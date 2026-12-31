@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const name = readdirSync("/input")[0];
 const text = readFileSync("/input/" + name, "utf8");
-// Only the 52 ASCII letters match, so every other character is untouched.
+// The regex matches only ASCII letters; all else passes through.
 const swapped = text.replace(/[a-zA-Z]/g, (ch) =>
   ch <= "Z" ? ch.toLowerCase() : ch.toUpperCase(), // ASCII-only match above
 );
